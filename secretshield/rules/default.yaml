@@ -1,0 +1,17 @@
+# Each rule describes the "shape" of one kind of secret as a regex.
+# \b = word boundary, so a match must not be part of a longer word.
+rules:
+  - id: aws-access-key
+    description: AWS access key
+    pattern: '\bAKIA[0-9A-Z]{16}\b'
+    severity: CRITICAL
+
+  - id: github-token
+    description: GitHub personal access token
+    pattern: '\bghp_[0-9A-Za-z]{36}\b'
+    severity: CRITICAL
+
+  - id: private-key
+    description: Private key file contents
+    pattern: '-----BEGIN [A-Z ]*PRIVATE KEY-----'
+    severity: CRITICAL
