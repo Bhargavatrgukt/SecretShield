@@ -20,5 +20,8 @@ dev = [
 [tool.setuptools.packages.find]
 include = ["secretshield*"]
 
+[tool.setuptools.package-data]
+secretshield = ["rules/*.yaml"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
